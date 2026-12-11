@@ -1,13 +1,13 @@
 # Sistem Kasir & Reservasi Restoran (CLI - Bahasa C)
 
 ## Anggota Kelompok
-* **Ketua Kelompok:** Stefani Junirachel Siburian — 261402149 (Koordinasi Integrasi, Deskripsi & Alur Program, Struktur Data & Pointer)
-* **Anggota 1 (Modul Menu):** Annisa Hawa Laia Putri — 261402011
-* **Anggota 2 (Modul Reservasi Meja):** Sondang Loudevika Purba — 261402097
-* **Anggota 3 (Modul Kasir & Transaksi):** Delon Kristian Sitanggang — 261402100
-* **Anggota 4 (Modul Laporan & Rekap):** Darwin Parulian Togatorop — 261402026
-* **Anggota 5 (File Header, UI CLI & Dokumentasi):** Elita Anastasya Turnip — 261402085
-
+* **Ketua Kelompok:** Stefani Junirachel Siburian — 261402149 (Struktur Data, Helper Input, Integrasi `main`, Deskripsi & Alur Program, Pointer)
+* **Anggota 1 (Modul Menu):** Annisa Hawa Laia Putri — 261402011 (`kelolaMenu`, `muatMenu`, `simpanMenu`)
+* **Anggota 2 (Modul Reservasi Meja):** Sondang Loudevika Purba — 261402097 (`aturMeja`, `initMeja`, `muatRes`, `simpanRes`)
+* **Anggota 3 (Modul Catat Pesanan):** Delon Kristian Sitanggang — 261402100 (`catatOrder`)
+* **Anggota 4 (Modul Bayar Kasir & Nota):** Darwin Parulian Togatorop — 261402026 (`bayarKasir`)
+* **Anggota 5 (Modul Rekap Meja & Laporan):** Elita Anastasya Turnip — 261402085 (`rekapDanLaporan`)
+  
 ## Deskripsi & Skenario Program
 Program berbasis terminal (CLI) dalam bahasa C ini dibuat untuk membantu operasional dasar restoran/warung makan skala kecil yang masih mencatat pesanan dan transaksi secara manual. Masalah nyata yang diselesaikan meliputi:
 * **Meja bentrok atau melebihi kapasitas:** Setiap meja (1–10) memiliki batas kapasitas kursi (2, 4, atau 6 orang) dan status terisi/kosong yang tercatat.
