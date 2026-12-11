@@ -1,12 +1,12 @@
 # Sistem Kasir & Reservasi Restoran (CLI - Bahasa C)
 
 ## Anggota Kelompok
-* **Ketua Kelompok:** [Nama Ketua] — [NIM]
-* **Anggota 1:** [Nama Anggota 1] — [NIM]
-* **Anggota 2:** [Nama Anggota 2] — [NIM]
-* **Anggota 3:** [Nama Anggota 3] — [NIM]
-* **Anggota 4:** [Nama Anggota 4] — [NIM]
-* **Anggota 5:** [Nama Anggota 5] — [NIM]
+* **Ketua Kelompok:** Stefani Junirachel Siburian — 261402149 (Koordinasi Integrasi, Deskripsi & Alur Program, Struktur Data & Pointer)
+* **Anggota 1 (Modul Menu):** Annisa Hawa Laia Putri — 261402011
+* **Anggota 2 (Modul Reservasi Meja):** Sondang Loudevika Purba — 261402097
+* **Anggota 3 (Modul Kasir & Transaksi):** Delon Kristian Sitanggang — 261402100
+* **Anggota 4 (Modul Laporan & Rekap):** Darwin Parulian Togatorop — 261402026
+* **Anggota 5 (File Header, UI CLI & Dokumentasi):** Elita Anastasya Turnip — 261402085
 
 ## Deskripsi & Skenario Program
 Program berbasis terminal (CLI) dalam bahasa C ini dibuat untuk membantu operasional dasar restoran/warung makan skala kecil yang masih mencatat pesanan dan transaksi secara manual. Masalah nyata yang diselesaikan meliputi:
