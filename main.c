@@ -1,31 +1,42 @@
 #include <stdio.h>
 #include <string.h>
 
-/* Batas kapasitas & lokasi file penyimpanan data di folder 'data/' */
+/* [Konstanta & Path File]
+   Membatasi ukuran array agar tidak melebihi kapasitas memori yang disiapkan,
+   serta menetapkan nama file penyimpanan data sejajar dengan main.c. */
 #define MAX_MENU 50
 #define JML_MEJA 10
 #define MAX_ORDER 50
-#define FILE_MENU "data/menu.txt"
-#define FILE_RES "data/reservasi.txt"
-#define FILE_TRX "data/transaksi.txt"
+#define FILE_MENU "menu.txt"
+#define FILE_RES "reservasi.txt"
+#define FILE_TRX "transaksi.txt"
 
-/* Struct data menu, meja, dan item pesanan aktif */
+/* [Struktur Data / Struct]
+   - Menu     : menyimpan ID urut, nama menu, dan harga per porsi.
+   - Meja     : menyimpan nomor meja, kapasitas kursi, status terisi (0/1), dan nama tamu.
+   - OrderItem: menyimpan item pesanan aktif (meja = 1..10, atau meja = 0 dengan nomor antrean takeaway). */
 typedef struct { int id; char nama[50]; int harga; } Menu;
 typedef struct { int no, kap, terisi; char tamu[50]; } Meja;
 typedef struct { int meja, takeaway, idMenu, harga, qty; char nama[50]; } OrderItem;
 
-/* Helper: membuang sisa karakter di buffer sampai enter agar input aman */
+/* [Helper 1: bersihkanSisa]
+   Membaca dan membuang sisa karakter di buffer input (termasuk '\n') setelah scanf()
+   agar input teks berikutnya tidak terlewat atau langsung terisi enter. */
 void bersihkanSisa(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {}
 }
 
-/* Helper: membaca teks berspasi dengan fgets lalu menghapus '\r' dan '\n' */
+/* [Helper 2: bacaTeks]
+   Membaca satu baris input yang boleh mengandung spasi lewat fgets(), lalu menghapus
+   karakter '\r' dan '\n' di akhir string menggunakan strcspn(). */
 void bacaTeks(char *buf, int uk) {
     if (fgets(buf, uk, stdin) != NULL) buf[strcspn(buf, "\r\n")] = '\0';
 }
 
-/* Helper: menyamakan huruf besar/kecil agar nama menu kembar terdeteksi */
+/* [Helper 3: samakanHuruf]
+   Menyalin teks sambil mengubah huruf kapital (A-Z) menjadi huruf kecil (a-z)
+   agar pengecekan nama menu duplikat tidak sensitif huruf besar/kecil. */
 void samakanHuruf(const char *src, char *dst, int uk) {
     int i = 0;
     while (src[i] && i < uk - 1) {
@@ -35,7 +46,9 @@ void samakanHuruf(const char *src, char *dst, int uk) {
     dst[i] = '\0';
 }
 
-/* Muat & simpan daftar menu ke data/menu.txt */
+/* [File I/O Menu: muatMenu & simpanMenu]
+   - muatMenu  : membaca data menu dari menu.txt saat program mulai dan mengisi *n.
+   - simpanMenu: menulis ulang seluruh daftar menu ke menu.txt agar perubahan permanen. */
 void muatMenu(Menu m[], int *n) {
     FILE *fp = fopen(FILE_MENU, "r");
     *n = 0;
@@ -46,12 +59,15 @@ void muatMenu(Menu m[], int *n) {
 
 void simpanMenu(Menu m[], int n) {
     FILE *fp = fopen(FILE_MENU, "w");
-    if (!fp) { printf("Gagal buka %s. Cek folder 'data'.\n", FILE_MENU); return; }
+    if (!fp) { printf("Gagal buka %s.\n", FILE_MENU); return; }
     for (int i = 0; i < n; i++) fprintf(fp, "%d|%s|%d\n", m[i].id, m[i].nama, m[i].harga);
     fclose(fp);
 }
 
-/* Fitur 1 (Anggota 1): Lihat, tambah (anti duplikat), atau hapus menu */
+/* [Fitur 1 - Anggota 1: kelolaMenu]
+   Menampilkan daftar menu aktif, lalu menyediakan pilihan tambah menu baru
+   (cek nama kosong, tolak nama kembar, dan validasi harga > 0) atau hapus menu
+   (geser array ke kiri dan rapikan ulang ID 1..*n), lalu simpan ke file. */
 void kelolaMenu(Menu m[], int *n) {
     int pil;
     printf("\n--- 1. KELOLA MENU ---\n");
@@ -91,7 +107,11 @@ void kelolaMenu(Menu m[], int *n) {
     }
 }
 
-/* Inisialisasi 10 meja (kapasitas 2, 4, 6) dan muat/simpan reservasi */
+/* [File I/O & Setup Meja: initMeja, simpanRes, muatRes]
+   - initMeja : mengatur 10 meja (4 meja kapasitas 2, 4 meja kapasitas 4, 2 meja kapasitas 6)
+                dengan status awal kosong ("-").
+   - simpanRes: menyimpan meja yang sedang terisi beserta nama tamu ke reservasi.txt.
+   - muatRes  : memulihkan status reservasi tersimpan saat program dijalankan. */
 void initMeja(Meja mj[]) {
     for (int i = 0; i < JML_MEJA; i++) {
         mj[i].no = i + 1;
@@ -118,7 +138,9 @@ void muatRes(Meja mj[]) {
     fclose(fp);
 }
 
-/* Fitur 2 (Anggota 2): Pesan meja kosong sesuai kapasitas atau kosongkan meja */
+/* [Fitur 2 - Anggota 2: aturMeja]
+   Menampilkan status seluruh meja lalu memproses pemesanan meja kosong (cek status
+   terisi, jumlah tamu 1..kapasitas, dan nama tamu) atau mengosongkan meja terisi. */
 void aturMeja(Meja mj[]) {
     int pil, no, org;
     printf("\n--- 2. RESERVASI & KOSONGKAN MEJA ---\n");
@@ -150,7 +172,9 @@ void aturMeja(Meja mj[]) {
     }
 }
 
-/* Fitur 3 (Anggota 3): Catat order; tolak meja belum direservasi, pisahkan Takeaway */
+/* [Fitur 3 - Anggota 3: catatOrder]
+   Mencatat item pesanan ke array aktif. Menolak langsung jika nomor meja 1..10 belum
+   terisi reservasi, dan membuat nomor antrean unik (*nextTa) jika memilih Takeaway (0). */
 void catatOrder(Menu m[], int nMenu, Meja mj[], OrderItem ord[], int *nOrd, int *nextTa) {
     int target, idM, qty, kodeTa = 0;
     if (nMenu == 0 || *nOrd >= MAX_ORDER) { printf("Menu kosong / order penuh.\n"); return; }
@@ -171,7 +195,10 @@ void catatOrder(Menu m[], int nMenu, Meja mj[], OrderItem ord[], int *nOrd, int 
     printf("Order masuk (%s #%d): %s x%d\n", target == 0 ? "Takeaway" : "Meja", target == 0 ? kodeTa : target, m[idM - 1].nama, qty);
 }
 
-/* Fitur 4 (Anggota 4): Cetak nota, proses bayar & kembalian, simpan ke transaksi.txt */
+/* [Fitur 4 - Anggota 4: bayarKasir]
+   Menghitung total tagihan berdasarkan nomor meja atau nomor antrean Takeaway, mencetak
+   nota, memastikan uang bayar >= total & menghitung kembalian, menyimpan transaksi ke
+   transaksi.txt, lalu menghapus item yang sudah lunas dari antrean aktif. */
 void bayarKasir(OrderItem ord[], int *nOrd) {
     int target, kode = 0, bayar, total = 0;
     if (*nOrd == 0) { printf("\nTidak ada pesanan aktif.\n"); return; }
@@ -204,7 +231,10 @@ void bayarKasir(OrderItem ord[], int *nOrd) {
     *nOrd = sisa;
 }
 
-/* Fitur 5 (Anggota 5): Denah meja (nested loop) + kapasitas & laporan pemasukan */
+/* [Fitur 5 - Anggota 5: rekapDanLaporan]
+   Membentuk denah meja 2 baris x 5 kolom menggunakan nested loop beserta total
+   kapasitas dan jumlah meja kosong/terisi, lalu membaca transaksi.txt untuk
+   menampilkan riwayat transaksi dan menjumlahkan total pemasukan. */
 void rekapDanLaporan(Meja mj[]) {
     int kosong = 0, terisi = 0, kapTotal = 0, pemasukan = 0, nom = 0;
     char baris[200];
@@ -231,7 +261,9 @@ void rekapDanLaporan(Meja mj[]) {
     printf("Total Pemasukan: Rp %d\n", pemasukan);
 }
 
-/* Main (Ketua): Integrasi data awal, loop 5 fitur utama, dan validasi menu */
+/* [Program Utama - Ketua: main]
+   Menyiapkan state/array utama, memuat menu dan reservasi dari file, menjalankan
+   loop menu 5 fitur utama, memvalidasi input pilihan, dan mengarahkan ke tiap fungsi. */
 int main(void) {
     Menu menu[MAX_MENU]; int jmlMenu = 0;
     Meja meja[JML_MEJA];
