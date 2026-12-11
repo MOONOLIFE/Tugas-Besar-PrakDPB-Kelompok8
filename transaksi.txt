@@ -1,0 +1,2 @@
+Takeaway#2 | Item:1 | Total:75000 | Bayar:100000 | Kembali:25000
+Meja:4 | Item:1 | Total:60000 | Bayar:100000 | Kembali:40000
