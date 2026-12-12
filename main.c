@@ -261,7 +261,7 @@ void rekapDanLaporan(Meja mj[]) {
     printf("Total Pemasukan: Rp %d\n", pemasukan);
 }
 
-/* [Program Utama - Ketua: main]
+/* [Program Utama]
    Menyiapkan state/array utama, memuat menu dan reservasi dari file, menjalankan
    loop menu 5 fitur utama, memvalidasi input pilihan, dan mengarahkan ke tiap fungsi. */
 int main(void) {
